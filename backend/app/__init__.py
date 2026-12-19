@@ -1,1 +1,1 @@
-"""CampusEats AI Authentication Service package."""
+"""CampusEats AI backend package (auth, users, catalog & inventory)."""

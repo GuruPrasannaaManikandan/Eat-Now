@@ -17,6 +17,8 @@ env/
 .ruff_cache/
 htmlcov/
 .coverage
+*.db
+*.sqlite3
 
 # IDE
 .vscode/
