@@ -1,0 +1,442 @@
+{
+  "campuses": [
+    {
+      "campus_id": "CAMP001",
+      "campus_name": "Chennai Main Campus",
+      "address": "Chennai, Tamil Nadu",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "is_active": true
+    },
+    {
+      "campus_id": "CAMP002",
+      "campus_name": "Bengaluru Campus",
+      "address": "Bengaluru, Karnataka",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "is_active": true
+    }
+  ],
+  "canteens": [
+    {
+      "canteen_id": "CAN001",
+      "campus_id": "CAMP001",
+      "canteen_name": "Main Food Court",
+      "location": "Near Main Block",
+      "contact_number": "9876543210",
+      "is_active": true
+    },
+    {
+      "canteen_id": "CAN002",
+      "campus_id": "CAMP001",
+      "canteen_name": "South Indian Cafe",
+      "location": "Near Library",
+      "contact_number": "9876543211",
+      "is_active": true
+    },
+    {
+      "canteen_id": "CAN003",
+      "campus_id": "CAMP002",
+      "canteen_name": "Campus Bites",
+      "location": "Near Academic Block",
+      "contact_number": "9876543212",
+      "is_active": true
+    }
+  ],
+  "food_categories": [
+    {
+      "category_id": "CAT001",
+      "category_name": "Breakfast",
+      "description": "Morning breakfast items"
+    },
+    {
+      "category_id": "CAT002",
+      "category_name": "Rice and Meals",
+      "description": "Rice varieties and complete meals"
+    },
+    {
+      "category_id": "CAT003",
+      "category_name": "Biryani",
+      "description": "Different varieties of biryani"
+    },
+    {
+      "category_id": "CAT004",
+      "category_name": "Snacks",
+      "description": "Quick bites and evening snacks"
+    },
+    {
+      "category_id": "CAT005",
+      "category_name": "Beverages",
+      "description": "Hot and cold drinks"
+    },
+    {
+      "category_id": "CAT006",
+      "category_name": "Desserts",
+      "description": "Sweet dishes and desserts"
+    }
+  ],
+  "food_items": [
+    {
+      "food_id": "FOOD001",
+      "canteen_id": "CAN001",
+      "category_id": "CAT001",
+      "food_name": "Idli",
+      "description": "Soft steamed idlis served with sambar and chutney",
+      "image_url": "https://example.com/images/idli.jpg",
+      "price": 30.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD002",
+      "canteen_id": "CAN001",
+      "category_id": "CAT001",
+      "food_name": "Masala Dosa",
+      "description": "Crispy dosa filled with spiced potato masala",
+      "image_url": "https://example.com/images/masala-dosa.jpg",
+      "price": 60.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD003",
+      "canteen_id": "CAN001",
+      "category_id": "CAT002",
+      "food_name": "Veg Meals",
+      "description": "South Indian meals with rice, curry, sambar and sides",
+      "image_url": "https://example.com/images/veg-meals.jpg",
+      "price": 90.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD004",
+      "canteen_id": "CAN001",
+      "category_id": "CAT003",
+      "food_name": "Chicken Biryani",
+      "description": "Traditional chicken biryani with raita",
+      "image_url": "https://example.com/images/chicken-biryani.jpg",
+      "price": 140.0,
+      "is_available": true,
+      "is_vegetarian": false
+    },
+    {
+      "food_id": "FOOD005",
+      "canteen_id": "CAN002",
+      "category_id": "CAT002",
+      "food_name": "Curd Rice",
+      "description": "Fresh curd rice with traditional tempering",
+      "image_url": "https://example.com/images/curd-rice.jpg",
+      "price": 45.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD006",
+      "canteen_id": "CAN002",
+      "category_id": "CAT004",
+      "food_name": "Samosa",
+      "description": "Crispy pastry filled with spiced potatoes",
+      "image_url": "https://example.com/images/samosa.jpg",
+      "price": 20.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD007",
+      "canteen_id": "CAN002",
+      "category_id": "CAT005",
+      "food_name": "Filter Coffee",
+      "description": "Traditional South Indian filter coffee",
+      "image_url": "https://example.com/images/filter-coffee.jpg",
+      "price": 25.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD008",
+      "canteen_id": "CAN003",
+      "category_id": "CAT003",
+      "food_name": "Veg Biryani",
+      "description": "Aromatic basmati rice cooked with vegetables and spices",
+      "image_url": "https://example.com/images/veg-biryani.jpg",
+      "price": 110.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD009",
+      "canteen_id": "CAN003",
+      "category_id": "CAT004",
+      "food_name": "French Fries",
+      "description": "Crispy golden potato fries",
+      "image_url": "https://example.com/images/french-fries.jpg",
+      "price": 70.0,
+      "is_available": true,
+      "is_vegetarian": true
+    },
+    {
+      "food_id": "FOOD010",
+      "canteen_id": "CAN003",
+      "category_id": "CAT006",
+      "food_name": "Gulab Jamun",
+      "description": "Soft milk-solid dumplings soaked in sugar syrup",
+      "image_url": "https://example.com/images/gulab-jamun.jpg",
+      "price": 35.0,
+      "is_available": true,
+      "is_vegetarian": true
+    }
+  ],
+  "inventory": [
+    {
+      "inventory_id": "INV001",
+      "food_id": "FOOD001",
+      "quantity_available": 50,
+      "low_stock_threshold": 10,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV002",
+      "food_id": "FOOD002",
+      "quantity_available": 30,
+      "low_stock_threshold": 10,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV003",
+      "food_id": "FOOD003",
+      "quantity_available": 8,
+      "low_stock_threshold": 10,
+      "stock_status": "LOW_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV004",
+      "food_id": "FOOD004",
+      "quantity_available": 0,
+      "low_stock_threshold": 5,
+      "stock_status": "OUT_OF_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV005",
+      "food_id": "FOOD005",
+      "quantity_available": 25,
+      "low_stock_threshold": 8,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV006",
+      "food_id": "FOOD006",
+      "quantity_available": 40,
+      "low_stock_threshold": 10,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV007",
+      "food_id": "FOOD007",
+      "quantity_available": 20,
+      "low_stock_threshold": 5,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV008",
+      "food_id": "FOOD008",
+      "quantity_available": 15,
+      "low_stock_threshold": 5,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV009",
+      "food_id": "FOOD009",
+      "quantity_available": 5,
+      "low_stock_threshold": 10,
+      "stock_status": "LOW_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    },
+    {
+      "inventory_id": "INV010",
+      "food_id": "FOOD010",
+      "quantity_available": 18,
+      "low_stock_threshold": 5,
+      "stock_status": "IN_STOCK",
+      "last_updated": "2026-12-19T09:00:00+05:30"
+    }
+  ],
+  "canteen_hours": [
+    {
+      "hours_id": "HRS001",
+      "canteen_id": "CAN001",
+      "day_of_week": "MONDAY",
+      "opening_time": "07:00",
+      "closing_time": "20:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS002",
+      "canteen_id": "CAN001",
+      "day_of_week": "TUESDAY",
+      "opening_time": "07:00",
+      "closing_time": "20:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS003",
+      "canteen_id": "CAN001",
+      "day_of_week": "WEDNESDAY",
+      "opening_time": "07:00",
+      "closing_time": "20:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS004",
+      "canteen_id": "CAN001",
+      "day_of_week": "THURSDAY",
+      "opening_time": "07:00",
+      "closing_time": "20:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS005",
+      "canteen_id": "CAN001",
+      "day_of_week": "FRIDAY",
+      "opening_time": "07:00",
+      "closing_time": "20:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS006",
+      "canteen_id": "CAN001",
+      "day_of_week": "SATURDAY",
+      "opening_time": "08:00",
+      "closing_time": "18:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS007",
+      "canteen_id": "CAN001",
+      "day_of_week": "SUNDAY",
+      "opening_time": null,
+      "closing_time": null,
+      "is_closed": true
+    },
+    {
+      "hours_id": "HRS008",
+      "canteen_id": "CAN002",
+      "day_of_week": "MONDAY",
+      "opening_time": "08:00",
+      "closing_time": "18:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS009",
+      "canteen_id": "CAN002",
+      "day_of_week": "TUESDAY",
+      "opening_time": "08:00",
+      "closing_time": "18:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS010",
+      "canteen_id": "CAN002",
+      "day_of_week": "WEDNESDAY",
+      "opening_time": "08:00",
+      "closing_time": "18:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS011",
+      "canteen_id": "CAN002",
+      "day_of_week": "THURSDAY",
+      "opening_time": "08:00",
+      "closing_time": "18:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS012",
+      "canteen_id": "CAN002",
+      "day_of_week": "FRIDAY",
+      "opening_time": "08:00",
+      "closing_time": "18:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS013",
+      "canteen_id": "CAN002",
+      "day_of_week": "SATURDAY",
+      "opening_time": "09:00",
+      "closing_time": "14:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS014",
+      "canteen_id": "CAN002",
+      "day_of_week": "SUNDAY",
+      "opening_time": null,
+      "closing_time": null,
+      "is_closed": true
+    },
+    {
+      "hours_id": "HRS015",
+      "canteen_id": "CAN003",
+      "day_of_week": "MONDAY",
+      "opening_time": "07:30",
+      "closing_time": "21:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS016",
+      "canteen_id": "CAN003",
+      "day_of_week": "TUESDAY",
+      "opening_time": "07:30",
+      "closing_time": "21:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS017",
+      "canteen_id": "CAN003",
+      "day_of_week": "WEDNESDAY",
+      "opening_time": "07:30",
+      "closing_time": "21:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS018",
+      "canteen_id": "CAN003",
+      "day_of_week": "THURSDAY",
+      "opening_time": "07:30",
+      "closing_time": "21:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS019",
+      "canteen_id": "CAN003",
+      "day_of_week": "FRIDAY",
+      "opening_time": "07:30",
+      "closing_time": "21:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS020",
+      "canteen_id": "CAN003",
+      "day_of_week": "SATURDAY",
+      "opening_time": "08:00",
+      "closing_time": "19:00",
+      "is_closed": false
+    },
+    {
+      "hours_id": "HRS021",
+      "canteen_id": "CAN003",
+      "day_of_week": "SUNDAY",
+      "opening_time": null,
+      "closing_time": null,
+      "is_closed": true
+    }
+  ]
+}
