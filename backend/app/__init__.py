@@ -1,1 +1,1 @@
-"""CampusEats AI — Food Catalog & Inventory Module."""
+"""CampusEats AI backend package (auth, users, catalog & inventory)."""

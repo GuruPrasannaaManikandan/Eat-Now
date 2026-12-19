@@ -1,23 +1,23 @@
-"""CampusEats AI — Food Catalog & Inventory FastAPI application."""
+"""CampusEats AI backend: single FastAPI application combining the
+Authentication/RBAC module and the Food Catalog & Inventory module."""
 
-from contextlib import asynccontextmanager
+from __future__ import annotations
+
 import os
+from contextlib import asynccontextmanager
 
-from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.database import API_V1_PREFIX, Base, engine, get_db
+from app.auth.router import router as auth_router
+from app.core.config import get_settings
+from app.core.exceptions import register_exception_handlers
+from app.database import Base, engine, get_db
 from app.routers import canteen, food, inventory
+from app.users.router import router as users_router
 
-load_dotenv()
-
-APP_NAME = os.getenv("APP_NAME", "CampusEats AI - Food Catalog & Inventory Service")
-APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
-RAW_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173")
-CORS_ORIGINS = [origin.strip() for origin in RAW_ORIGINS.split(",") if origin.strip()]
 AUTO_CREATE_TABLES = os.getenv("AUTO_CREATE_TABLES", "false").lower() == "true"
 
 
@@ -28,47 +28,55 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(
-    title=APP_NAME,
-    version=APP_VERSION,
-    description=(
-        "Multi-campus food catalog, opening hours, canteen-owner dashboard, and "
-        "concurrency-safe inventory module backed by PostgreSQL and SQLAlchemy 2.0. "
-        "Authentication and order-management logic remain in their dedicated modules."
-    ),
-    lifespan=lifespan,
-)
+def create_app() -> FastAPI:
+    """Create and configure the CampusEats AI FastAPI application."""
+    settings = get_settings()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+    app = FastAPI(
+        title=settings.app_name,
+        version=os.getenv("APP_VERSION", "1.0.0"),
+        description=(
+            "CampusEats AI backend: authentication, user profiles and RBAC "
+            "(Supabase Auth), plus multi-campus food catalog, opening hours and "
+            "concurrency-safe inventory (PostgreSQL + SQLAlchemy 2.0)."
+        ),
+        debug=settings.app_debug,
+        lifespan=lifespan,
+    )
 
-app.include_router(canteen.router, prefix=API_V1_PREFIX)
-app.include_router(food.router, prefix=API_V1_PREFIX)
-app.include_router(inventory.router, prefix=API_V1_PREFIX)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_allowed_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    register_exception_handlers(app)
+
+    @app.get("/", tags=["Health"])
+    def root() -> dict[str, str]:
+        return {"service": settings.app_name, "docs": "/docs", "api_prefix": settings.api_v1_prefix}
+
+    @app.get("/health", tags=["Health"], summary="Service health check")
+    def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
+        try:
+            db.execute(text("SELECT 1"))
+        except Exception as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Database unreachable",
+            ) from exc
+        return {"status": "ok", "database": "connected"}
+
+    prefix = settings.api_v1_prefix
+    app.include_router(auth_router, prefix=prefix)
+    app.include_router(users_router, prefix=prefix)
+    app.include_router(canteen.router, prefix=prefix)
+    app.include_router(food.router, prefix=prefix)
+    app.include_router(inventory.router, prefix=prefix)
+
+    return app
 
 
-@app.get("/", tags=["Health"])
-def root() -> dict[str, str]:
-    return {
-        "service": APP_NAME,
-        "version": APP_VERSION,
-        "docs": "/docs",
-        "api_prefix": API_V1_PREFIX,
-    }
-
-
-@app.get("/health", tags=["Health"])
-def health_check(db: Session = Depends(get_db)) -> dict[str, str]:
-    try:
-        db.execute(text("SELECT 1"))
-    except Exception as exc:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=f"Database unreachable: {exc}",
-        ) from exc
-    return {"status": "ok", "database": "connected"}
+app = create_app()

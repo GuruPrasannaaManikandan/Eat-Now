@@ -1,0 +1,14 @@
+[project]
+name = "campuseats-auth"
+version = "0.1.0"
+description = "Modular Authentication and RBAC service for CampusEats AI using FastAPI, Supabase Auth, and PostgreSQL."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+pythonpath = ["."]

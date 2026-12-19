@@ -1,8 +1,5 @@
-"""CampusEats AI — Central database configuration.
-
-Follows the integration lead's contract: exposes ``Base``, ``engine``,
-``SessionLocal``, and ``get_db`` backed by PostgreSQL (via ``DATABASE_URL``).
-"""
+"""Database package: shared SQLAlchemy contract (Base, engine, SessionLocal, get_db)
+plus Supabase Auth and PostgreSQL adapters (app.database.supabase / app.database.postgres)."""
 
 from collections.abc import Generator
 import os
